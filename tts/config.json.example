@@ -1,0 +1,4 @@
+{
+  "SECRET_ID": "你的腾讯云SecretId",
+  "SECRET_KEY": "你的腾讯云SecretKey"
+}

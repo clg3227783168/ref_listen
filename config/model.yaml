@@ -1,0 +1,53 @@
+# Hunyuan Model Configuration for AI Podcast Generation
+
+# Model Path and Settings
+model_path: "models/Hunyuan-7B-Instruct"  # Local model weights path
+dtype: "fp16"                              # Default dtype: fp16 for 7B model, auto-downgrade to int8 on OOM
+device_map: "auto"                         # Automatic device mapping for multi-GPU
+use_chat_template: true                    # Use model's built-in chat template
+max_input_tokens: 4096                     # Maximum input context length
+
+# Default Generation Parameters【清单要求#6】
+default_gen:
+  max_new_tokens: 900                      # Maximum tokens (章级≥512，对话100-140)
+  temperature: 0.7                         # Sampling temperature (章级0.7，对话0.9)
+  top_p: 0.95                              # Nucleus sampling
+  repetition_penalty: 1.1                  # 【清单要求#6】Penalty for repetition
+  num_beams: 1                             # Beam search (1 = greedy/sampling)
+  do_sample: true                          # Enable sampling (required for temperature)
+
+# Stop Words for Generation【清单要求#6】
+stop_words:
+  - "</s>"                                 # End of sequence token
+  - "用户："                               # User prompt marker
+  - "User:"                                # English user marker
+  - "[INST]"                               # Instruction marker
+  - "[/INST]"                              # End instruction marker
+  - "助手："                               # Assistant marker
+  - "Assistant:"                           # English assistant marker
+  - "报告指出"                             # 【清单要求#6】禁词
+  - "……"                                   # 【清单要求#6】省略号
+  - "..."                                  # 【清单要求#6】英文省略号
+
+# Runtime Settings
+seed: 42                                   # Random seed for reproducibility
+timeout_seconds: 120                       # Generation timeout
+retry_on_failure: true                     # Retry on generation failure
+max_retries: 1                            # Maximum retry attempts
+
+# Memory and Performance
+enable_tf32: true                          # Enable TF32 for faster computation
+matmul_precision: "high"                  # Matrix multiplication precision
+int8_threshold: 6.0                       # Threshold for int8 quantization
+load_in_8bit_fallback: true              # Auto-fallback to 8-bit on OOM
+
+# Logging
+verbose: true                              # Verbose logging
+log_memory_usage: true                     # Log GPU memory usage
+
+# LoRA Settings (Fine-tuning)
+use_lora: true                            # Enable LoRA adapter
+lora_path: train/output/lora                            # Path to LoRA adapter (e.g., "train/output/lora")
+
+# System Prompts
+system_prompt_default: "你是一个专业的播客内容生成助手。"

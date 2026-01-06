@@ -1,0 +1,49 @@
+# Core dependencies for Hunyuan Broadcast project
+# Deep Learning & Model Inference
+torch>=2.0.0
+transformers>=4.35.0
+accelerate>=0.24.0
+bitsandbytes>=0.41.0
+sentencepiece>=0.1.99
+peft>=0.5.0  # For LoRA/QLoRA
+
+# Audio Processing
+pydub>=0.25.1
+soundfile>=0.12.1
+librosa>=0.10.0
+numpy>=1.24.0
+audioop-lts>=0.2.1  # For Python 3.13+ compatibility
+
+# Text-to-Speech
+edge-tts>=6.1.9
+tencentcloud-sdk-python>=3.0.1000  # For Tencent Cloud TTS
+
+# Progress & Utilities
+tqdm>=4.66.0
+pydantic>=2.0.0
+jinja2>=3.1.2
+python-dotenv>=1.0.0
+
+# Web UI
+streamlit>=1.28.0
+
+# Data Processing
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# API & Network
+requests>=2.31.0
+aiohttp>=3.9.0  # For async operations
+
+# File Processing
+pyyaml>=6.0.1
+jsonlines>=4.0.0
+
+# Safety & Quality
+tiktoken>=0.5.0  # For token counting
+langdetect>=1.0.9  # For language detection
+
+# Development & Testing (optional)
+pytest>=7.4.0
+black>=23.0.0
+pylint>=3.0.0

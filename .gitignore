@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+.venv
+
+# Data files
+data/
+data/*
+data/**/*
+
+# Model weights (大文件)
+models/Hunyuan-7B-Instruct/
+
+# 排除大的二进制文件，但保留LoRA权重
+*.bin
+*.safetensors
+!train/output/hunyuan_lora/adapter_model.safetensors
+
+# 排除checkpoint文件夹（太大）
+train/output/hunyuan_lora/checkpoint-*/
+*.pt
+*.pth
+
+# Output files
+out/
+tts/audio/*.mp3
+tts/audio/*.wav
+
+# Index files
+rag_index/
+*.faiss
+
+# Logs
+*.log
+claude_training*.log
+training.log
+
+# Config files with secrets
+tts/config.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+*_old.*
+*_raw.txt
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Test files
+test_docs/
+quality_test/
